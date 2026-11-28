@@ -1,0 +1,20 @@
+{
+  "run_id": "5d98019a-b1bd-4184-afc4-faa8aec8a6ad",
+  "memory": {
+    "custom_key": "custom_value"
+  },
+  "history": [
+    {
+      "role": "user",
+      "content": "Do something"
+    },
+    {
+      "role": "user",
+      "content": "test query"
+    },
+    {
+      "role": "assistant",
+      "content": "test answer"
+    }
+  ]
+}
