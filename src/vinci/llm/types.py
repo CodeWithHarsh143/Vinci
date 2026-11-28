@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class ToolCall:
+    """frozen means immutable after instense"""
+
     id: str
     name: str
     arguments: dict
@@ -19,6 +21,8 @@ class Usage:
 
 @dataclass(frozen=True)
 class LLMRequest:
+    """Request to the llm for task"""
+
     model: str
     messages: list[dict]
     tools: list[dict] | None = None
@@ -29,7 +33,9 @@ class LLMRequest:
 
 @dataclass(frozen=True)
 class LLMResponse:
-    content: str | None  # required, no default
+    """Normalize response of llm model"""
+
+    content: str | None
     tool_calls: list[ToolCall] = field(default_factory=list)
     usage: Usage | None = None
     finish_reason: str | None = None
