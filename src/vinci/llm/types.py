@@ -2,10 +2,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
-@dataclass(frozen=True)
+@dataclass
 class ToolCall:
-    """frozen means immutable after instense"""
-
     id: str
     name: str
     arguments: dict
@@ -25,7 +23,7 @@ class LLMRequest:
 
     model: str
     messages: list[dict]
-    tools: list[dict] | None = None
+    tools: list[ToolCall] | None = None
     temperature: float | None = None
     max_tokens: int | None = None
     response_format: dict | None = None

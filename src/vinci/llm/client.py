@@ -1,7 +1,6 @@
 import asyncio
 import json
-from dataclasses import dataclass
-
+from .types import ToolCall, LLMResponse
 from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, ValidationError
 
@@ -14,20 +13,6 @@ client = AsyncOpenAI(
     api_key=settings.gemini_api_key,
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-
-
-@dataclass
-class ToolCallRequest:
-    id: str
-    name: str
-    arguments: dict
-    thought_signature: str | None = None
-
-
-@dataclass
-class CallResponse:
-    content: str | None
-    tool_calls: list[ToolCallRequest]
 
 
 class LLMClient:
@@ -120,7 +105,7 @@ class LLMClient:
 
             message = response.choices[0].message
 
-            tool_calls: list[ToolCallRequest] = []
+            tool_calls: list[ToolCall] = []
 
             for tool_call in message.tool_calls or []:
                 try:
