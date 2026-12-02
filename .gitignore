@@ -223,3 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 #for roadmap
 *.txt 
+
+# Agent memory test artifacts
+agent_memory_*.json

@@ -6,7 +6,7 @@ An AI engineering platform built progressively, version by version. Each version
 
 ## Foundation — Complete
 
-Agent foundation: LLM reasoning connected to real tool execution, proven end-to-end (user → agent → real tools → real LLM → answer) with 54 passing tests.
+Agent foundation: LLM reasoning connected to real tool execution, proven end-to-end (user → agent → real tools → real LLM → answer) with 61 passing tests.
 
 - [x] Async TaskQueue (workers, timeouts, graceful shutdown)
 - [x] LLM client (`generate`, `generate_structured`, `chat`, tool calling)
@@ -18,7 +18,7 @@ Agent foundation: LLM reasoning connected to real tool execution, proven end-to-
 - [x] Agent loop (tool calls → execution → results → repeat)
 - [x] Termination (final answer / max iterations / time limit)
 - [x] Provider quirks handled (e.g. Gemini thought-signature echo)
-- [x] 54 testcases with pytest
+- [x] 61 testcases with pytest
 - [x] End-to-end demo with real API
 
 ---
@@ -58,7 +58,7 @@ Roadmap: `roadmap.txt` · Design: `docs/design/v0.2-provider-abstraction.md`
 ### Build Checklist
 
 - [ ] Provider abstraction (`LLMProvider` protocol, error taxonomy) (current)
-- [ ] Multiple LLM providers (Gemini, OpenAI, Fake for tests)
+- [ ] Multiple LLM providers (Gemini free tier, OpenAI-compatible/Ollama optional, Fake for tests)
 - [ ] Model selection (model catalog: context window, pricing, capabilities)
 - [x] Structured outputs (Pydantic validation + retry — landed early in the foundation)
 - [ ] Token counting (usage metadata on every response, aggregated per run)
@@ -86,11 +86,11 @@ A flexible AI application layer: provider-portable, measurable, and failure-tole
 
 See `roadmap.txt` for the full plan and detailed acceptance criteria.
 
-- **V0.3 — Production RAG**: ingestion, chunking, embeddings, vector search, hybrid retrieval, reranking, citations, retrieval evaluation
-- **V0.4 — Code Intelligence**: repository indexing, semantic code retrieval, multi-file context, code review agent
-- **V0.5 — Evaluation & Observability**: execution traces, token/cost/latency metrics, agent and RAG evaluation
-- **V0.6 — Persistent Task Execution**: PostgreSQL-backed tasks, retries, idempotency, crash recovery
-- **V0.7 — Distributed Task Processing (Vinci Queue)**: worker processes, acknowledgment, visibility timeouts, dead-letter queue, horizontal scaling
-- **V0.8 — Event-Driven Architecture (StreamForge)**: pub/sub, event persistence, replay, consumer groups
-- **V0.9 — Production Infrastructure**: FastAPI, PostgreSQL, Redis, JWT auth, rate limiting, Docker, deployment
-- **V1.0 — Production Vinci**: complete platform with documentation, tests, and reproducible deployment
+- **V0.3 — RAG Engine**: ingestion, chunking, embeddings, vector search, hybrid retrieval, reranking, citations, retrieval evaluation
+- **V0.4 — Agent Reliability**: tool-call validation, context-window and token budgets, execution limits, structured events
+- **V0.5 — Streaming and Structured Generation**: incremental output, streaming tool-call assembly, async events
+- **V0.6 — Agent Evaluation**: success rate, tool selection/arguments, retrieval metrics, latency, token usage
+- **V0.7 — Vinci Queue**: async task submission, workers, timeouts, cancellation, graceful shutdown
+- **V0.8 — Developer Experience**: public API, configuration, logging, installation, examples
+- **V0.9 — Integration and Hardening**: end-to-end tests, failure simulation, cleanup, API stability review
+- **V1.0 — Stable Release**: stable public API, docs, CI, packaging, versioning
