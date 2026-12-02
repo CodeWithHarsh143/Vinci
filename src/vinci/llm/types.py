@@ -23,7 +23,7 @@ class LLMRequest:
 
     model: str
     messages: list[dict]
-    tools: list[ToolCall] | None = None
+    tools: list[dict] | None = None
     temperature: float | None = None
     max_tokens: int | None = None
     response_format: dict | None = None

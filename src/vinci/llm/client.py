@@ -9,6 +9,10 @@ from vinci.config import settings
 from vinci.core.exceptions import LLMAPIError
 
 
+ToolCallRequest = ToolCall
+CallResponse = LLMResponse
+
+
 client = AsyncOpenAI(
     api_key=settings.gemini_api_key,
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
