@@ -1,8 +1,43 @@
 import asyncio
 import json
 
-from vinci.llm.errors import InvalidResponse, LLMError
+from openai import (
+    APIConnectionError,
+    APIError,
+    APIResponseValidationError,
+    APIStatusError,
+    APITimeoutError,
+    AuthenticationError,
+    BadRequestError,
+    InternalServerError,
+    PermissionDeniedError,
+    RateLimitError,
+)
+
+from vinci.llm.errors import (
+    AuthFailed,
+    ContextWindowExceeded,
+    InvalidResponse,
+    LLMError,
+    ProviderError,
+    ProviderUnavailable,
+    RateLimited,
+    RequestRejected,
+)
 from ..types import LLMRequest, LLMResponse, ToolCall, Usage
+
+
+_CONTEXT_WINDOW_MARKERS = (
+    "context length",
+    "context window",
+    "maximum context",
+    "maximum number of tokens",
+    "input token count",
+    "too many tokens",
+    "input is too long",
+    "prompt is too long",
+    "reduce the length",
+)
 
 
 class OpenAICompatibleProvider:
@@ -97,4 +132,48 @@ class OpenAICompatibleProvider:
         return None
 
     def _map_error(self, exc: Exception) -> Exception:
-        raise NotImplementedError("provider error mapping is implemented in step 4C")
+        if isinstance(exc, LLMError):
+            return exc
+
+        message = str(exc) or type(exc).__name__
+
+        if isinstance(exc, RateLimitError):
+            return RateLimited(self.name, message)
+
+        if isinstance(exc, (AuthenticationError, PermissionDeniedError)):
+            return AuthFailed(self.name, message)
+
+        if isinstance(exc, BadRequestError):
+            if self._is_context_window_error(exc):
+                return ContextWindowExceeded(f"{self.name}: {message}")
+            return RequestRejected(f"{self.name}: {message}")
+
+        if isinstance(exc, (APITimeoutError, APIConnectionError)):
+            return ProviderUnavailable(self.name, message)
+
+        if isinstance(exc, InternalServerError):
+            return ProviderUnavailable(self.name, message)
+
+        if isinstance(exc, APIResponseValidationError):
+            return InvalidResponse(f"{self.name}: {message}")
+
+        if isinstance(exc, APIStatusError):
+            if exc.status_code >= 500 or exc.status_code == 408:
+                return ProviderUnavailable(self.name, message)
+            if exc.status_code == 429:
+                return RateLimited(self.name, message)
+            if exc.status_code in (401, 403):
+                return AuthFailed(self.name, message)
+            return RequestRejected(f"{self.name}: {message}")
+
+        if isinstance(exc, (ConnectionError, TimeoutError, OSError)):
+            return ProviderUnavailable(self.name, message)
+
+        if isinstance(exc, APIError):
+            return ProviderError(self.name, message)
+
+        return ProviderError(self.name, message)
+
+    def _is_context_window_error(self, exc: BadRequestError) -> bool:
+        text = f"{exc} {getattr(exc, 'body', '')}".lower()
+        return any(marker in text for marker in _CONTEXT_WINDOW_MARKERS)
