@@ -6,7 +6,7 @@ An AI engineering platform built progressively, version by version. Each version
 
 ## Foundation — Complete
 
-Agent foundation: LLM reasoning connected to real tool execution, proven end-to-end (user → agent → real tools → real LLM → answer) with 61 passing tests.
+Agent foundation: LLM reasoning connected to real tool execution, proven end-to-end (user → agent → real tools → real LLM → answer) with 76 passing tests.
 
 - [x] Async TaskQueue (workers, timeouts, graceful shutdown)
 - [x] LLM client (`generate`, `generate_structured`, `chat`, tool calling)
@@ -18,7 +18,7 @@ Agent foundation: LLM reasoning connected to real tool execution, proven end-to-
 - [x] Agent loop (tool calls → execution → results → repeat)
 - [x] Termination (final answer / max iterations / time limit)
 - [x] Provider quirks handled (e.g. Gemini thought-signature echo)
-- [x] 61 testcases with pytest
+- [x] 76 testcases with pytest
 - [x] End-to-end demo with real API
 
 ---
@@ -57,8 +57,8 @@ Roadmap: `roadmap.txt` · Design: `docs/design/v0.2-provider-abstraction.md`
 
 ### Build Checklist
 
-- [ ] Provider abstraction (`LLMProvider` protocol, error taxonomy) (current)
-- [ ] Multiple LLM providers (Gemini free tier, OpenAI-compatible/Ollama optional, Fake for tests)
+- [x] Provider abstraction (`LLMProvider` protocol, error taxonomy)
+- [ ] Multiple LLM providers (Gemini free tier, OpenAI-compatible/Ollama optional, Fake for tests) (current)
 - [ ] Model selection (model catalog: context window, pricing, capabilities)
 - [x] Structured outputs (Pydantic validation + retry — landed early in the foundation)
 - [ ] Token counting (usage metadata on every response, aggregated per run)
